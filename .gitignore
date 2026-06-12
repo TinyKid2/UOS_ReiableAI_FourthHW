@@ -1,0 +1,24 @@
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+
+# α,β-CROWN 본체 (repo 루트에 별도 clone; README 참고)
+alpha-beta-CROWN/
+
+# MNIST 데이터 (gen_vnnlib.py 가 자동 download)
+dependencies/data/
+
+# abcrown 이 생성하는 vnnlib 컴파일 캐시 / 원시 로그
+*.vnnlib.compiled
+dependencies/results/raw/
+*.result
+probe_*.txt
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

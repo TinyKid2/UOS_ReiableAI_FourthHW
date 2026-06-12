@@ -1,0 +1,36 @@
+# Conda 환경 정의 — α,β-CROWN (Problem 2), Windows + CUDA 12.1
+#
+# 생성:
+#   conda env create -f environment.yml
+#   conda activate abcrown
+#   # PyTorch(CUDA)는 pip 인덱스에서:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+#   # onnx2pytorch (abcrown 포크) + auto_LiRPA(서브모듈):
+#   pip install --no-deps git+https://github.com/Verified-Intelligence/onnx2pytorch.git
+#   git -C ../alpha-beta-CROWN submodule update --init --recursive
+#   pip install --no-deps -e ../alpha-beta-CROWN/auto_LiRPA
+name: abcrown
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - onnx==1.21.0
+      - onnxruntime==1.26.0
+      - onnxoptimizer==0.4.2
+      - onnxsim==0.6.5
+      - skl2onnx==1.20.0
+      - numpy==1.26.4
+      - scipy==1.17.1
+      - scikit-learn==1.9.0
+      - pandas==3.0.3
+      - PyYAML==6.0.3
+      - tqdm==4.68.2
+      - psutil==7.2.2
+      - graphviz==0.21
+      - appdirs==1.4.4
+      - sortedcontainers==2.4.0
+      - rich==15.0.0
+      - protobuf==7.35.0
+      - gurobipy==13.0.2

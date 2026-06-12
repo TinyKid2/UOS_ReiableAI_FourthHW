@@ -1,0 +1,39 @@
+# α,β-CROWN config for the external A#3 MNIST CNN (Problem 2).
+#
+# 외부 ONNX 모델을 model_defs.py 등록 없이 onnx_path 만으로 로드한다.
+# 입력/출력 스펙은 VNNLIB 파일로 준다(A#3 Marabou 와 동일 속성). vnnlib_path 와
+# onnx_path, results_file 은 run_problem2.py 가 인스턴스별로 CLI 로 override 한다.
+#
+# 실행 예:
+#   python abcrown.py --config <abs>/config.yaml \
+#       --onnx_path <abs>/model/mnist_cnn.onnx \
+#       --vnnlib_path <abs>/vnnlib/sample0_eps0.005.vnnlib \
+#       --results_file <abs>/results/sample0_eps0.005.txt
+
+general:
+  device: cuda                 # RTX 4080 (GPU 가속); cpu 로도 가능
+  conv_mode: matrix            # MaxPool 포함 그래프 호환성 위해 matrix 모드 사용
+  results_file: results/out.txt
+  enable_incomplete_verification: true   # 먼저 alpha-CROWN(incomplete)로 빠르게 시도
+
+model:
+  onnx_path: model/mnist_cnn.onnx
+  input_shape: [-1, 1, 28, 28]  # ONNX(batch=1 고정)에 배치 차원 명시
+
+specification:
+  vnnlib_path: vnnlib/sample0_eps0.005.vnnlib   # 기본값(러너가 override)
+
+attack:
+  pgd_order: before            # 검증 전에 PGD 로 반례를 먼저 탐색(falsified 빠르게 판정)
+
+solver:
+  batch_size: 1024             # 병렬 subdomain 수(메모리 부족 시 감소)
+  alpha-crown:
+    iteration: 100
+  beta-crown:
+    iteration: 20
+
+bab:
+  timeout: 120                 # 인스턴스당 timeout(초). A#3 Marabou 와 동일
+  branching:
+    method: kfsb              # babsr(빠름)/fsb(정확)/kfsb(균형)

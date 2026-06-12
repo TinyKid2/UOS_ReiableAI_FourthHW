@@ -1,0 +1,36 @@
+# α,β-CROWN (Problem 2) — pip dependencies
+# 검증 환경: Windows 11 + Python 3.11 (conda) + CUDA 12.1 (RTX 4080)
+#
+# PyTorch(CUDA)는 공식 인덱스에서 설치해야 한다:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+torchvision==0.20.1+cu121
+
+# ONNX 로딩/변환 (외부 .onnx 모델을 PyTorch 그래프로 변환)
+onnx==1.21.0
+onnxruntime==1.26.0
+onnxoptimizer==0.4.2
+onnxsim==0.6.5
+# onnx2pytorch 는 abcrown 전용 포크에서 설치:
+#   pip install --no-deps git+https://github.com/Verified-Intelligence/onnx2pytorch.git
+skl2onnx==1.20.0
+
+# 과학 계산 / 유틸
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.9.0
+pandas==3.0.3
+PyYAML==6.0.3
+tqdm==4.68.2
+psutil==7.2.2
+graphviz==0.21
+appdirs==1.4.4
+sortedcontainers==2.4.0
+rich==15.0.0
+protobuf==7.35.0
+gurobipy==13.0.2   # import 용(소형 모델은 free 라이선스로 충분; 본 실험은 BaB만 사용해 미사용)
+
+# auto_LiRPA 는 alpha-beta-CROWN 서브모듈에서 editable 설치:
+#   git submodule update --init --recursive
+#   pip install --no-deps -e alpha-beta-CROWN/auto_LiRPA
+# auto_LiRPA==0.7.1
